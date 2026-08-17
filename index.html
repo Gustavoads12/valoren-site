@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valoren</title>
+<style>
+  :root{
+    --bg:#F5F5F2; --card:#FFFFFF; --card-2:#FAFAF8;
+    --ink:#14151A; --ink-soft:#5B5E68; --ink-faint:#9497A1;
+    --line:rgba(20,21,26,0.08); --line-strong:rgba(20,21,26,0.14);
+    --accent:#1B3A5C; --accent-2:#3E6491;
+    --shadow-sm:0 1px 2px rgba(20,21,26,.05);
+    --shadow:0 1px 3px rgba(20,21,26,.06), 0 10px 30px -12px rgba(20,21,26,.16);
+    --sans:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono:ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.6; -webkit-font-smoothing:antialiased; }
+  a{ color:inherit; }
+
+  header{ position:sticky; top:0; z-index:10; background:rgba(245,245,242,.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  .nav{ max-width:1040px; margin:0 auto; padding:18px 24px; display:flex; align-items:center; justify-content:space-between; }
+  .logo{ font-weight:800; font-size:19px; letter-spacing:-.02em; display:flex; align-items:center; gap:9px; }
+  .logo .mark{ width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg, var(--accent), var(--accent-2)); flex-shrink:0; }
+  nav.links{ display:flex; gap:28px; font-size:14px; font-weight:600; }
+  nav.links a{ text-decoration:none; color:var(--ink-soft); transition:.15s; }
+  nav.links a:hover{ color:var(--accent); }
+
+  .hero{ max-width:1040px; margin:0 auto; padding:100px 24px 90px; text-align:center; position:relative; }
+  .hero-glow{ position:absolute; top:-20px; left:50%; transform:translateX(-50%); width:480px; height:320px; background:radial-gradient(circle, var(--accent) 0%, transparent 70%); opacity:.14; filter:blur(60px); pointer-events:none; }
+  .kicker{ position:relative; display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#fff; background:linear-gradient(135deg, var(--accent), var(--accent-2)); padding:6px 14px; border-radius:99px; margin-bottom:22px; }
+  h1{ position:relative; font-weight:800; font-size:clamp(34px,6vw,52px); letter-spacing:-.03em; line-height:1.08; margin:0 0 20px; }
+  .hero p{ position:relative; color:var(--ink-soft); font-size:16px; max-width:520px; margin:0 auto; }
+
+  section{ max-width:1040px; margin:0 auto; padding:70px 24px; }
+  .section-label{ display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-faint); margin:0 0 16px; }
+  .section-label::before{ content:''; width:6px; height:6px; border-radius:99px; background:var(--accent); }
+  h2{ font-weight:800; font-size:clamp(24px,4vw,32px); letter-spacing:-.02em; margin:0 0 18px; }
+
+  .about-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:start; }
+  .about-grid p{ color:var(--ink-soft); font-size:15px; }
+  .stats{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .stat{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; box-shadow:var(--shadow-sm); }
+  .stat b{ display:block; font-size:24px; font-weight:800; color:var(--accent); }
+  .stat span{ font-size:12.5px; color:var(--ink-faint); }
+
+  .cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:26px; box-shadow:var(--shadow-sm); transition:box-shadow .2s ease, transform .2s ease; }
+  .card:hover{ box-shadow:var(--shadow); transform:translateY(-3px); }
+  .card .icon{ width:40px; height:40px; border-radius:11px; background:var(--card-2); display:flex; align-items:center; justify-content:center; font-size:19px; margin-bottom:14px; }
+  .card h3{ font-size:16px; font-weight:700; margin:0 0 8px; }
+  .card p{ font-size:13.5px; color:var(--ink-soft); margin:0; }
+
+  .contact-card{ background:linear-gradient(135deg, var(--accent), var(--accent-2)); border-radius:22px; padding:44px; color:#fff; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+  .contact-card h2{ color:#fff; margin:0 0 8px; }
+  .contact-card p{ color:rgba(255,255,255,.8); margin:0; font-size:14.5px; }
+  .contact-list{ display:flex; flex-direction:column; gap:8px; font-size:14.5px; font-weight:600; }
+  .contact-list a{ text-decoration:none; }
+
+  footer{ border-top:1px solid var(--line); padding:32px 24px; text-align:center; font-size:12.5px; color:var(--ink-faint); font-family:var(--mono); }
+
+  @media (max-width:720px){
+    nav.links{ display:none; }
+    .about-grid{ grid-template-columns:1fr; }
+    .cards{ grid-template-columns:1fr; }
+    .contact-card{ flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <div class="logo"><span class="mark"></span>Valoren</div>
+      <nav class="links">
+        <a href="#sobre">Sobre</a>
+        <a href="#areas">Áreas</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <p class="kicker">Valoren</p>
+    <h1>Valoren</h1>
+    <p>Empresa focada em entregar valor real em cada projeto — com solidez, transparência e compromisso com resultado.</p>
+  </div>
+
+  <section id="sobre">
+    <p class="section-label">Sobre</p>
+    <div class="about-grid">
+      <p>A Valoren nasceu com o propósito de oferecer soluções sólidas e confiáveis, priorizando qualidade e relacionamento de longo prazo com quem confia no nosso trabalho. Atuamos com foco em resultado, ética e melhoria contínua em tudo o que fazemos.</p>
+      <div class="stats">
+        <div class="stat"><b>100%</b><span>Compromisso com o cliente</span></div>
+        <div class="stat"><b>+1</b><span>Ano de atuação</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="areas">
+    <p class="section-label">Áreas</p>
+    <h2>O que fazemos</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">🎯</div>
+        <h3>Estratégia</h3>
+        <p>Planejamento orientado a resultado, com decisões baseadas em dados.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🤝</div>
+        <h3>Relacionamento</h3>
+        <p>Comunicação clara e transparente em cada etapa do processo.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📈</div>
+        <h3>Crescimento</h3>
+        <p>Foco constante em evolução e entrega de valor a longo prazo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="contact-card">
+      <div>
+        <h2>Fale com a gente</h2>
+        <p>Estamos à disposição para conversar sobre o seu projeto.</p>
+      </div>
+      <div class="contact-list">
+        <a href="mailto:contato@valoren.com.br">contato@valoren.com.br</a>
+        <span>Brasil</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 Valoren. Todos os direitos reservados.</footer>
+
+</body>
+</html>
